@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>THERMOSHELTER</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: aliceblue;
+    color: black;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 175px;
+    height: 100vh;
+    background-color: midnightblue;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 15px 8px;
+}
+
+.sidebar p {
+    padding: 12px 10px;
+    margin: 5px 0 12px;
+    font-size: 15px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.sidebar p:hover {
+    background-color: darkslateblue;
+    border-radius: 6px;
+}
+
+/* MAIN */
+.main {
+    margin-left: 175px;
+    padding: 18px;
+}
+
+/* HEADER */
+.header {
+    background-color: lightblue;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    color: midnightblue;
+    margin: 0;
+}
+
+/* LAYOUT */
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1.8fr;
+    gap: 15px;
+}
+
+.card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 8px lightgray;
+}
+
+.card h3 {
+    color: midnightblue;
+}
+
+/* INPUT */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid lightgray;
+    border-radius: 7px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: royalblue;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+button:hover {
+    background-color: midnightblue;
+}
+
+/* CLIMATE */
+.climate {
+    display: flex;
+    gap: 8px;
+}
+
+.climate div {
+    background-color: lavender;
+    padding: 15px 5px;
+    border-radius: 8px;
+    flex: 1;
+    text-align: center;
+}
+
+/* SCORE */
+.score {
+    background-color: seagreen;
+    color: white;
+    padding: 18px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 20px;
+}
+
+/* SHELTER */
+.shelter {
+    background-color: honeydew;
+    padding: 40px;
+    text-align: center;
+    font-size: 65px;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+
+.result {
+    line-height: 2;
+}
+
+#status {
+    color: darkgreen;
+    font-size: 14px;
+}
+
+/* MOBILE */
+@media(max-width:750px) {
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .sidebar p {
+        display: inline-block;
+        margin: 3px;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <p>🏠 Home</p>
+    <p>📍 Design Shelter</p>
+    <p>📊 View Results</p>
+    <p>ℹ️ About</p>
+    <p>⚙️ Settings</p>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <!-- HEADER -->
+    <div class="header">
+
+        <h1>THERMOSHELTER</h1>
+
+        <b>Smart Climate-Based Shelter Design System</b>
+
+        <p>
+        Enter your location to analyse its average climate
+        and get a suitable shelter design.
+        </p>
+
+    </div>
+
+    <div class="container">
+
+        <!-- LEFT SECTION -->
+        <div>
+
+            <!-- LOCATION -->
+            <div class="card">
+
+                <h3>📍 Enter Location</h3>
+
+                <input
+                type="text"
+                id="location"
+                placeholder="Enter location (e.g. Chennai)">
+
+                <button onclick="analyseClimate()">
+                    Analyse Average Climate
+                </button>
+
+                <p id="status"></p>
+
+            </div>
+
+            <!-- CLIMATE OVERVIEW -->
+            <div class="card">
+
+                <h3>🌡️ Average Climate Overview</h3>
+
+                <div class="climate">
+
+                    <div>
+                        ☀️
+                        <h3 id="temp">--</h3>
+                        Average Temperature
+                    </div>
+
+                    <div>
+                        💧
+                        <h3 id="humidity">--</h3>
+                        Average Humidity
+                    </div>
+
+                    <div>
+                        🌬️
+                        <h3 id="wind">--</h3>
+                        Average Wind Speed
+                    </div>
+
+                </div>
+
+                <h4>
+                    Climate Type:
+                    <span id="climate">--</span>
+                </h4>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT SECTION -->
+        <div class="card">
+
+            <h3>✅ Recommended Shelter Design</h3>
+
+            <div class="score">
+
+                Thermal Comfort Score
+
+                <h2 id="score">-- / 100</h2>
+
+            </div>
+
+            <div class="shelter">
+                🏡
+            </div>
+
+            <div class="result">
+
+                <b>🏠 Recommended Roof</b>
+                <div id="roof">--</div>
+
+                <b>🧱 Recommended Walls</b>
+                <div id="walls">--</div>
+
+                <b>🪨 Suggested Materials</b>
+                <div id="materials">--</div>
+
+                <b>🌬️ Ventilation</b>
+                <div id="ventilation">--</div>
+
+                <b>☀️ Solar Protection</b>
+                <div id="solar">--</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <h4 style="text-align:center">
+        THERMOSHELTER | Smart Shelter Design System
+    </h4>
+
+</div>
+
+<script>
+
+async function analyseClimate() {
+
+    let location =
+    document.getElementById("location").value.trim();
+
+    if (location === "") {
+
+        alert("Please enter a location!");
+
+        return;
+    }
+
+    document.getElementById("status").innerHTML =
+    "Calculating average climate...";
+
+    try {
+
+        // 1. FIND LOCATION
+
+        let geoURL =
+        "https://geocoding-api.open-meteo.com/v1/search?name=" +
+        encodeURIComponent(location) +
+        "&count=1&language=en&format=json";
+
+        let geoResponse = await fetch(geoURL);
+
+        let geoData = await geoResponse.json();
+
+        if (!geoData.results || geoData.results.length === 0) {
+
+            throw new Error("Location not found!");
+
+        }
+
+        let place = geoData.results[0];
+
+        // 2. GET LONG-TERM CLIMATE DATA
+
+        let climateURL =
+        "https://power.larc.nasa.gov/api/temporal/climatology/point" +
+        "?parameters=T2M,RH2M,WS10M" +
+        "&community=SB" +
+        "&longitude=" + place.longitude +
+        "&latitude=" + place.latitude +
+        "&format=JSON";
+
+        let response = await fetch(climateURL);
+
+        let data = await response.json();
+
+        if (!data.properties || !data.properties.parameter) {
+
+            throw new Error("Average climate data unavailable!");
+
+        }
+
+        let climateData = data.properties.parameter;
+
+        // 3. CALCULATE ANNUAL AVERAGE
+
+        function getAverage(parameter) {
+
+            let values = climateData[parameter];
+
+            if (!values) {
+
+                throw new Error("Climate data unavailable!");
+
+            }
+
+            if (
+                values.ANN !== undefined &&
+                Number(values.ANN) !== -999
+            ) {
+
+                return Number(values.ANN);
+
+            }
+
+            let months = [
+                "JAN","FEB","MAR","APR",
+                "MAY","JUN","JUL","AUG",
+                "SEP","OCT","NOV","DEC"
+            ];
+
+            let valid = months
+            .map(month => Number(values[month]))
+            .filter(value =>
+                Number.isFinite(value) && value !== -999
+            );
+
+            if (valid.length === 0) {
+
+                throw new Error("Average data unavailable!");
+
+            }
+
+            return valid.reduce((a,b) => a+b,0)
+            / valid.length;
+
+        }
+
+        // 4. AVERAGE CLIMATE VALUES
+
+        let temp = getAverage("T2M");
+
+        let hum = getAverage("RH2M");
+
+        let wind = getAverage("WS10M");
+
+        // 5. DISPLAY CLIMATE
+
+        document.getElementById("temp").innerHTML =
+        temp.toFixed(1) + " °C";
+
+        document.getElementById("humidity").innerHTML =
+        hum.toFixed(1) + " %";
+
+        document.getElementById("wind").innerHTML =
+        wind.toFixed(1) + " m/s";
+
+        // 6. CLIMATE CLASSIFICATION
+
+        let climate;
+        let roof;
+        let walls;
+        let materials;
+        let ventilation;
+        let solar;
+
+        let score = 85;
+
+        if (temp >= 25 && hum >= 60) {
+
+            climate = "Warm and Humid";
+
+            roof = "Sloped Roof with Wide Overhangs";
+
+            walls = "Lightweight Walls with Shading";
+
+            materials =
+            "Bamboo, Timber and Moisture-Resistant Materials";
+
+            ventilation =
+            "Cross Ventilation with Large Openings";
+
+            solar =
+            "Deep Shading and Reduced Direct Sunlight";
+
+        }
+
+        else if (temp >= 25 && hum < 60) {
+
+            climate = "Hot and Dry";
+
+            roof = "Flat Roof with Reflective Surface";
+
+            walls = "Thick Thermal-Mass Walls";
+
+            materials =
+            "Adobe, Stone and Heat-Resistant Materials";
+
+            ventilation =
+            "Night Ventilation and Controlled Openings";
+
+            solar =
+            "External Shading and Reflective Roof";
+
+        }
+
+        else if (temp >= 18) {
+
+            climate = "Moderate Climate";
+
+            roof = "Pitched Roof with Insulation";
+
+            walls = "Insulated Brick Walls";
+
+            materials =
+            "Brick, Timber and Natural Materials";
+
+            ventilation =
+            "Natural Cross Ventilation";
+
+            solar =
+            "Balanced Sunlight and Window Shading";
+
+        }
+
+        else {
+
+            climate = "Cold Climate";
+
+            roof = "Insulated Sloped Roof";
+
+            walls = "Thick Insulated Walls";
+
+            materials =
+            "Timber and Thermal Insulation Materials";
+
+            ventilation =
+            "Controlled Ventilation";
+
+            solar =
+            "Suitable Solar Exposure and Window Insulation";
+
+        }
+
+        // 7. COMFORT SCORE (ILLUSTRATIVE)
+
+        if (temp > 30) score -= 10;
+
+        if (temp < 18) score -= 10;
+
+        if (hum > 70) score -= 10;
+
+        if (wind < 1) score -= 5;
+
+        score = Math.max(0, score);
+
+        // 8. DISPLAY SHELTER RESULTS
+
+        document.getElementById("climate").innerHTML =
+        climate;
+
+        document.getElementById("roof").innerHTML =
+        roof;
+
+        document.getElementById("walls").innerHTML =
+        walls;
+
+        document.getElementById("materials").innerHTML =
+        materials;
+
+        document.getElementById("ventilation").innerHTML =
+        ventilation;
+
+        document.getElementById("solar").innerHTML =
+        solar;
+
+        document.getElementById("score").innerHTML =
+        score + " / 100";
+
+        document.getElementById("status").innerHTML =
+        "Average climate analysis completed for " +
+        place.name + "!";
+
+    }
+
+    catch(error) {
+
+        document.getElementById("status").innerHTML =
+        "Error: " + error.message;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
